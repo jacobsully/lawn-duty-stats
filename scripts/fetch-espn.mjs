@@ -94,6 +94,7 @@ async function cachedJson(filePath, fetcher) {
     return JSON.parse(await readFile(filePath, 'utf8'));
   }
   const data = await fetcher();
+  await mkdir(path.dirname(filePath), { recursive: true });
   await writeFile(filePath, `${JSON.stringify(data, null, 2)}\n`);
   return data;
 }
