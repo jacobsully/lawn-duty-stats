@@ -7,6 +7,7 @@
     "check:auth": "node scripts/check-auth.mjs",
     "fetch": "node scripts/fetch-espn.mjs",
     "build:data": "node scripts/build-data.mjs",
+    "validate:data": "node scripts/validate-public-data.mjs",
     "build": "npm run build:data",
     "dev": "node scripts/serve.mjs public",
     "refresh": "npm run fetch && npm run build:data"

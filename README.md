@@ -53,3 +53,5 @@ In GitHub, add repository secrets:
 - `SWID`
 
 Then go to **Settings → Pages → Build and deployment** and set the source to **GitHub Actions**.
+
+The deploy workflow refuses to publish if ESPN auth fails and the generated data is empty. If the Actions run fails, refresh the ESPN cookies and update the repository secrets.

@@ -35,7 +35,11 @@ jobs:
           ESPN_S2: ${{ secrets.ESPN_S2 }}
           SWID: ${{ secrets.SWID }}
           FORCE_REFETCH: '1'
-        run: npm run refresh
+        run: |
+          test -n "$ESPN_S2" || (echo "Missing ESPN_S2 repository secret" && exit 1)
+          test -n "$SWID" || (echo "Missing SWID repository secret" && exit 1)
+          npm run refresh
+          npm run validate:data
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
