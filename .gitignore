@@ -1,0 +1,4 @@
+.env
+raw/espn/**/*.json
+!raw/espn/.gitkeep
+.DS_Store

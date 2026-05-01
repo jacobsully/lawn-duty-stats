@@ -1,0 +1,57 @@
+name: Refresh ESPN Data and Deploy Dashboard
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 6 * * 2'
+      timezone: America/New_York
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+
+      - name: Fetch ESPN data and build dashboard data
+        env:
+          LEAGUE_ID: '413778105'
+          CURRENT_SEASON: '2026'
+          ESPN_API_HOST: lm-api-reads.fantasy.espn.com
+          ESPN_S2: ${{ secrets.ESPN_S2 }}
+          SWID: ${{ secrets.SWID }}
+          FORCE_REFETCH: '1'
+        run: npm run refresh
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload dashboard artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: public
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>League History Dashboard</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">ESPN Fantasy Football</p>
+        <h1 id="leagueName">League History</h1>
+      </div>
+      <div class="meta" id="meta"></div>
+    </header>
+
+    <main>
+      <section class="controls" aria-label="Dashboard controls">
+        <label>
+          Season
+          <select id="seasonFilter"></select>
+        </label>
+        <label>
+          Person
+          <select id="teamFilter"></select>
+        </label>
+        <label>
+          Leaderboard
+          <select id="leaderboardFilter"></select>
+        </label>
+      </section>
+
+      <section class="kpis" id="kpis" aria-label="League summary"></section>
+
+      <section class="grid two">
+        <div class="panel">
+          <div class="panelHead">
+            <h2 id="leaderboardTitle">Leaderboard</h2>
+            <span id="leaderboardHint"></span>
+          </div>
+          <div class="tableWrap">
+            <table id="leaderboardTable"></table>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panelHead">
+            <h2>All-Time Race</h2>
+            <span>points for</span>
+          </div>
+          <div id="barChart" class="barChart"></div>
+        </div>
+      </section>
+
+      <section class="grid">
+        <div class="panel">
+          <div class="panelHead">
+            <h2>Luck-O-Meter</h2>
+            <span id="luckSummary"></span>
+          </div>
+          <div class="tableWrap">
+            <table id="luckTable"></table>
+          </div>
+        </div>
+      </section>
+
+      <section class="grid">
+        <div class="panel">
+          <div class="panelHead">
+            <h2>Weekly Records</h2>
+            <span>single-game chaos</span>
+          </div>
+          <div class="recordLists" id="records"></div>
+        </div>
+      </section>
+
+      <section class="grid two">
+        <div class="panel">
+          <div class="panelHead">
+            <h2>Season Résumés</h2>
+            <span id="seasonSummary"></span>
+          </div>
+          <div class="tableWrap">
+            <table id="seasonTable"></table>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panelHead">
+            <h2>Head-to-Head</h2>
+            <span>best rivalries</span>
+          </div>
+          <div class="tableWrap">
+            <table id="h2hTable"></table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <template id="emptyState">
+      <div class="empty">
+        <h2>No data yet</h2>
+        <p>Run <code>cp .env.example .env</code>, add ESPN cookies, then run <code>npm run refresh</code>.</p>
+      </div>
+    </template>
+
+    <script src="./app.js" type="module"></script>
+  </body>
+</html>
